@@ -1,0 +1,103 @@
+.calendar-grid-container {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 1rem;
+}
+
+.day-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px; /* Small gap for range styling */
+}
+
+.day-cell {
+  aspect-ratio: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 8px;
+  position: relative;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 2px;
+}
+
+.day-cell.disabled {
+  color: #d1d5db;
+}
+
+.day-cell.weekend-text {
+  color: var(--accent-color);
+}
+
+.day-cell:hover:not(.disabled) {
+  background-color: #f3f4f6;
+}
+
+.day-cell.today {
+  border: 2px solid var(--accent-color);
+  font-weight: 800;
+}
+
+/* Range Selection Styling */
+.day-cell.selected-start {
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 8px 0 0 8px;
+}
+
+.day-cell.selected-end {
+  background-color: var(--accent-color);
+  color: white;
+  border-radius: 0 8px 8px 0;
+}
+
+/* When only start is selected */
+.day-cell.selected-start:not(.selected-end):not(:has(~ .selected-end)) {
+   border-radius: 8px;
+}
+/* This requires some JS logic actually if there is no endDate. We handled this by making selected-start and end distinct. 
+If start is selected but end isn't, selected-start should just be round */
+.days-grid:has(.selected-end) .day-cell.selected-start {
+   border-radius: 8px 0 0 8px;
+}
+.days-grid:not(:has(.selected-end)) .day-cell.selected-start {
+   border-radius: 8px;
+}
+
+
+/* Same for selected-end if it's the exact same day as start */
+.day-cell.selected-start.selected-end {
+  border-radius: 8px;
+}
+
+.day-cell.selected-middle {
+  background-color: var(--selection-bg);
+  border-radius: 0;
+  margin: 2px 0; /* Remove horizontal margin to connect backgrounds */
+}
+
+.day-number {
+  z-index: 2;
+}
+
+@media (max-width: 480px) {
+  .day-cell {
+    font-size: 0.9rem;
+  }
+}

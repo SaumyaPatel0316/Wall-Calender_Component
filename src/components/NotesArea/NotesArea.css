@@ -1,0 +1,62 @@
+.notes-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-right: 1rem;
+}
+
+.notes-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+  text-transform: uppercase;
+}
+
+.notes-date-label {
+  font-size: 0.8rem;
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.notes-lines-wrapper {
+  position: relative;
+  flex-grow: 1;
+  min-height: 250px;
+}
+
+.notes-textarea {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  resize: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 2rem; 
+  padding: 0;
+  outline: none;
+  z-index: 10;
+  color: var(--text-primary);
+}
+
+.notes-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+}
+
+.note-line {
+  height: 2rem;
+  border-bottom: 1px solid var(--border-color);
+}

@@ -1,0 +1,129 @@
+.calendar-wrapper {
+  background-color: var(--calendar-bg);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 5px 15px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden; 
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-body {
+  border-radius: 0 0 12px 12px;
+  background-color: var(--calendar-bg);
+}
+
+.calendar-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-image-container {
+  width: 100%;
+  height: 350px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--calendar-bg);
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.calendar-banner {
+  background-color: var(--accent-color);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  clip-path: polygon(0 40px, 35% 0, 65% 0, 100% 40px, 100% 100%, 0 100%);
+  margin-top: -40px; 
+  position: relative;
+  z-index: 10;
+  transition: background-color 0.5s ease;
+}
+
+.month-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.month-display .year {
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.month-display .month,
+.month-select {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: transparent;
+  border: none;
+  color: white;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  text-align: center;
+  font-family: inherit;
+}
+
+.month-select option {
+  color: #111827; 
+  background: white;
+  font-size: 1rem;
+}
+
+.nav-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.calendar-content {
+  display: flex;
+  flex-direction: row;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .calendar-content {
+    flex-direction: column-reverse;
+  }
+  
+  .hero-image-container {
+    height: 250px;
+  }
+  
+  .calendar-banner {
+    padding: 1rem 1rem;
+    clip-path: polygon(0 20px, 50% 0, 100% 20px, 100% 100%, 0 100%);
+    margin-top: -20px;
+  }
+
+  .month-display .month, .month-select {
+    font-size: 1.5rem;
+  }
+}
